@@ -1,6 +1,27 @@
-@import "reveal-js/dist/theme/template/mixins";
-@import "reveal-js/dist/theme/template/settings";
+@use "sass:color";
 
+$activeColor: #0477b9;
+
+@use "reveal-js/dist/theme/template/theme" with (
+    $backgroundColor: #fff,
+
+    $mainColor: #000,
+    $headingColor: #111,
+
+    $mainFontSize: 2.3em,
+    $mainFont: ('Signika Negative', 'Source Sans Pro', Helvetica, sans-serif),
+    $headingFont: ('Signika Negative', 'Source Sans Pro', Helvetica, sans-serif),
+    $headingLetterSpacing: normal,
+    $headingFontWeight: 600,
+    $linkColor: $activeColor,
+    $linkColorHover: color.scale( $activeColor, $lightness: 25% ),
+    $selectionBackgroundColor: color.scale( $activeColor, $lightness: 25% ),
+
+    $heading1Size: 2.5em,
+    $heading2Size: 1.6em,
+    $heading3Size: 1.3em,
+    $heading4Size: 1.0em
+);
 
 // Include theme-specific fonts
 // Include theme-specific fonts
@@ -30,29 +51,8 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono');
 // @import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono');
 
-$backgroundColor: #fff;
-
-$mainColor: #000;
-$headingColor: #111;
-
-$mainFontSize: 2.3em;
-$mainFont: 'Signika Negative', 'Source Sans Pro', Helvetica, sans-serif;
-$headingFont: 'Signika Negative', 'Source Sans Pro', Helvetica, sans-serif;
-$headingLetterSpacing: normal;
-$headingFontWeight: 600;
-$linkColor: #0477b9;
-$linkColorHover: scale-color( $linkColor, $lightness: 25% );
-$selectionBackgroundColor: scale-color( $linkColor, $lightness: 25% );
-
 $detailBackgroundColor: #dae5e9;
 $logo: url("../example-background-neg.svg");
-
-$heading1Size: 2.5em;
-$heading2Size: 1.6em;
-$heading3Size: 1.3em;
-$heading4Size: 1.0em;
-
-@import "reveal-js/dist/theme/template/theme";
 
 section.has-light-background {
     $detailBackgroundColor: #bd2b0b !global;
